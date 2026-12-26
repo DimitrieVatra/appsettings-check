@@ -42,7 +42,7 @@ dotnet tool install --global appsettings-check
 ```
 appsettings-check                      # the current folder
 appsettings-check src/MyApp            # another folder
-appsettings-check src --recursive      # every folder below it that has an appsettings.json
+appsettings-check src --recursive      # src and every folder below it, where there is an appsettings.json
 appsettings-check base.json prod.json  # these files: first the base, then one or more on top
 ```
 
