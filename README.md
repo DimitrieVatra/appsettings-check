@@ -93,7 +93,7 @@ Two lines in a GitHub workflow, after `actions/setup-dotnet`:
   "unusedAllows": [] }
 ```
 
-`line` and `key` are null when a finding is about the whole file. With `--explain` each comparison also has `keys`, with `key`, `state` (`new`, `replaced`, `same`, `leftOver`), `environmentLine` and `baseLine`.
+`key` is null for ASC004, and `line` is null when a finding is about the whole file. With `--explain` each comparison also has `keys`, with `key`, `state` (`new`, `replaced`, `same`, `leftOver`), `environmentLine` and `baseLine`.
 
 ## What it does not do
 
