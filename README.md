@@ -1,5 +1,18 @@
 # appsettings-check
 
+<!-- Purpose Source README kit: start. Purpose Source's adoption tool changes this part only when a maintainer asks it to; to remove it, delete it down to the end line. ps:v1 kit=card+noname+mark+contributors+maintainers place=auto repo=R_kgDOWinWhg fp=5f589280 -->
+<p><a href="https://purposesource.org/registry/repo/R_kgDOWinWhg"><img src="https://api.purposesource.org/badge/repo/R_kgDOWinWhg.svg" alt="Purpose Source"></a></p>
+<p>
+<a href="https://purposesource.org/registry/repo/R_kgDOWinWhg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.purposesource.org/badge/repo/R_kgDOWinWhg-license-noname-dark.svg">
+  <img src="https://api.purposesource.org/badge/repo/R_kgDOWinWhg-license-noname.svg" width="440" alt="Purpose Source card for DimitrieVatra/appsettings-check, live from purposesource.org: who may use it free, and where large companies' licence fees go">
+</picture></a>
+<br>Using this at work? <a href="https://purposesource.org/pricing?repo=DimitrieVatra/appsettings-check">Check whether your company needs to pay →</a>
+<br>Contributing? <a href="https://purposesource.org/for/contributors">Get certified for your charitable work →</a>
+<br>Maintain a project? <a href="https://purposesource.org/for/maintainers">Your code can support charities too →</a>
+</p>
+<!-- Purpose Source README kit: end -->
+
 Says what `appsettings.Production.json` really does to `appsettings.json`.
 
 ```
