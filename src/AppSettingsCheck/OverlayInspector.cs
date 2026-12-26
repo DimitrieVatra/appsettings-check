@@ -46,7 +46,7 @@ internal sealed class OverlayInspector
 
     private void Visit(SettingsNode inBase, SettingsNode inEnvironment)
     {
-        if (inBase.HasChildren && (inEnvironment.IsList || (IsPlainNull(inEnvironment) && LooksLikeList(inBase))))
+        if (inBase.HasChildren && (inEnvironment.IsList || (IsPlainEmpty(inEnvironment) && LooksLikeList(inBase))))
         {
             VisitList(inBase, inEnvironment);
         }
@@ -143,7 +143,9 @@ internal sealed class OverlayInspector
         return false;
     }
 
-    private static bool IsPlainNull(SettingsNode node) => node is { Kind: ValueKind.Null, HasChildren: false };
+    /// <summary>null or { }: someone who writes this over a list most likely wants it gone, but it stays.</summary>
+    private static bool IsPlainEmpty(SettingsNode node) =>
+        node is { Kind: ValueKind.Null or ValueKind.EmptySection, HasChildren: false };
 
     private static bool IsPlainValue(SettingsNode node) =>
         node is { Kind: ValueKind.Scalar or ValueKind.Null, HasChildren: false };

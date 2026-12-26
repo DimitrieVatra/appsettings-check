@@ -63,7 +63,7 @@ Exit code: `0` nothing found (or only notes), `1` something found, `2` the check
 
 | Code | Level | Base file | Environment file | What happens |
 | --- | --- | --- | --- | --- |
-| ASC001 | warning | `{"L": ["a", "b"]}` | `{"L": ["x"]}` | `L:1` stays. The same for `[]` and `null`: they do not clear a list. |
+| ASC001 | warning | `{"L": ["a", "b"]}` | `{"L": ["x"]}` | `L:1` stays. The same for `[]`, `{}` and `null`: they do not clear a list. |
 | ASC002 | warning | `{"Log": {"Level": "Debug"}}` | `{"Log": "None"}` | `Log` has a value and `Log:Level` stays. The same the other way round. |
 | ASC003 | error | `{}` | `{"Api": {"Url": "a"}, "Api:Url": "b"}` | One file sets `Api:Url` twice. .NET refuses to load it. |
 | ASC004 | error | `{}` | `{"Password": "a"b"}` | .NET cannot read the file. The message gives the line and not the text. |

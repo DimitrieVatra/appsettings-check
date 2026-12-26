@@ -35,6 +35,7 @@ public class FindingTests
     [InlineData("""{"L":{"Console":1,"File":2}}""", """{"L":["x"]}""", "ASC001 L: L:Console L:File")]
     [InlineData("""{"L:0":"a","L:1":"b"}""", """{"L":["x"]}""", "ASC001 L: L:1")]
     [InlineData("""{"L:0":"a","L:1":"b"}""", """{"L":null}""", "ASC001 L: L:0 L:1")]
+    [InlineData("""{"L":["a","b"]}""", """{"L":{}}""", "ASC001 L: L:0 L:1")]
     [InlineData("""{"A":{"B":["a","b"]}}""", """{"A:B":["x"]}""", "ASC001 A:B: A:B:1")]
     [InlineData("""{"L":[["a","b"],["c"]]}""", """{"L":[["x"]]}""", "ASC001 L: L:1", "ASC001 L:0: L:0:1")]
     [InlineData("""{"L":["a"]}""", """{"L":[{"N":1}]}""", "ASC002 L:0: L:0")]
