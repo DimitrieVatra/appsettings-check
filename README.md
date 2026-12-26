@@ -25,7 +25,7 @@ What you can do
 Compared 1 environment file with appsettings.json: 1 warning.
 ```
 
-The behaviour is documented ([Bind an array](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/#bind-an-array)) and discussed in [dotnet/runtime#118204](https://github.com/dotnet/runtime/issues/118204). Some teams merge on purpose. This tool shows where it happens, so that you can decide.
+The behaviour is documented ([How hierarchical configuration data is organized](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/#how-hierarchical-configuration-data-is-organized)) and discussed in [dotnet/runtime#118204](https://github.com/dotnet/runtime/issues/118204). Some teams merge on purpose. This tool shows where it happens, so that you can decide.
 
 It works offline, changes nothing, and prints names of keys, files and line numbers, but never a value.
 
