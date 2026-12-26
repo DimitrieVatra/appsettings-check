@@ -51,6 +51,7 @@ public sealed class CommandTests : IDisposable
             ([file, folder.Path], " is a folder. After a file only files can follow."),
             ([folder.Path, file], "Give one folder, or files"),
             ([file, "--recursive"], "--recursive needs a folder"),
+            ([file], " alone cannot be compared. Give the base file and at least one environment file"),
             (["--unknown"], "The option --unknown is not known."),
             (["--strict=yes"], "The option --strict=yes is not known, or takes no value."),
             (["-x"], "The option -x is not known."),
@@ -221,7 +222,7 @@ public sealed class CommandTests : IDisposable
         string second = folder.Write("two.json", One);
         string third = folder.Write("three.json", Three);
         Assert.Contains("Compared 2 environment files", Tool.Call(first, second, third).Output, StringComparison.Ordinal);
-        Assert.Equal(0, Tool.Call(first).ExitCode);
+        Assert.Equal(2, Tool.Call(first).ExitCode);
 
         folder.Write("-odd.json", One);
         Outcome outcome = Tool.Start(folder.Path, "--strict", "--", "one.json", "-odd.json");

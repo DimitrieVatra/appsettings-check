@@ -58,6 +58,11 @@ internal static class SettingsFinder
             throw new UsageException("--recursive needs a folder, not files.");
         }
 
+        if (paths.Count == 1)
+        {
+            throw new UsageException($"{Shown(paths[0])} alone cannot be compared. Give the base file and at least one environment file, or a folder.");
+        }
+
         FileToRead[] files = [.. paths.Select(path => new FileToRead(path, Shown(path)))];
         return [new SettingsGroup(files[0], files[1..])];
     }
