@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,slnx,json,yml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+dotnet_style_require_accessibility_modifiers = always:warning
+csharp_prefer_braces = true:warning
+
+# The texts of this tool are English in every culture, on purpose.
+dotnet_diagnostic.CA1303.severity = none
+
+[tests/**.cs]
+# Test names read as sentences: What_happens_when.
+dotnet_diagnostic.CA1707.severity = none
+# xUnit needs public test classes in an executable.
+dotnet_diagnostic.CA1515.severity = none
+# The generator needs a fixed seed, not secrecy.
+dotnet_diagnostic.CA5394.severity = none
