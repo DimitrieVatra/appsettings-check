@@ -25,7 +25,12 @@ internal sealed record CheckResult(
 /// <summary>Reads the files, compares them and collects the findings.</summary>
 internal static class Checker
 {
-    public static CheckResult Check(IReadOnlyList<SettingsGroup> groups, IReadOnlyList<string> allowedKeys, bool explain)
+    public static CheckResult Check(IReadOnlyList<SettingsGroup> groups, IReadOnlyList<string> allowedKeys, bool explain) =>
+        Check(groups, allowedKeys, explain, file => SettingsFileReader.Read(file.Path, file.ShownPath));
+
+    /// <summary>The same with another source of files, so that a test can go without a disk.</summary>
+    internal static CheckResult Check(
+        IReadOnlyList<SettingsGroup> groups, IReadOnlyList<string> allowedKeys, bool explain, Func<FileToRead, SettingsFile> read)
     {
         var allowList = new AllowList(allowedKeys);
         var comparisons = new List<Comparison>();
@@ -34,12 +39,12 @@ internal static class Checker
 
         foreach (SettingsGroup group in groups)
         {
-            SettingsFile baseFile = SettingsFileReader.Read(group.Base.Path, group.Base.ShownPath);
+            SettingsFile baseFile = read(group.Base);
             findings.AddRange(DescribeProblems(baseFile));
 
             foreach (FileToRead environment in group.Environments)
             {
-                SettingsFile environmentFile = SettingsFileReader.Read(environment.Path, environment.ShownPath);
+                SettingsFile environmentFile = read(environment);
                 findings.AddRange(DescribeProblems(environmentFile));
 
                 if (!baseFile.IsLoadable || !environmentFile.IsLoadable)

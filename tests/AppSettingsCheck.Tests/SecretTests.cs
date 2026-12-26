@@ -62,7 +62,9 @@ public sealed class SecretTests : IDisposable
             }
             """);
 
-        string intact = folder.Write("appsettings.json", "{\"A\":[1,2],\"B\":[1,2,3]}");
+        const string intact = """{"A":[1,2],"B":[1,2,3]}""";
+        var baseFile = new FileToRead("base", "appsettings.json");
+        var environmentFile = new FileToRead("environment", "appsettings.Production.json");
         for (int position = 0; position <= content.Length; position++)
         {
             AssertDamaged(content[..position]);
@@ -79,11 +81,13 @@ public sealed class SecretTests : IDisposable
 
         void AssertDamaged(string damaged)
         {
-            string environment = folder.Write("appsettings.Production.json", damaged);
-            foreach (string[] arguments in AllOutputs)
-            {
-                AssertHidden(Tool.Call([intact, environment, .. arguments]));
-            }
+            // In memory, because there are more than a thousand variants.
+            CheckResult result = Checker.Check(
+                [new SettingsGroup(baseFile, [environmentFile])],
+                allowedKeys: [],
+                explain: true,
+                file => Subject.Read(file == baseFile ? intact : damaged, file.ShownPath));
+            AssertHidden(new Outcome(0, TextReport.Write(result, isStrict: true), JsonReport.Write(result, isStrict: true)));
         }
     }
 
