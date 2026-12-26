@@ -23,6 +23,8 @@ csharp_prefer_braces = true:warning
 
 # The texts of this tool are English in every culture, on purpose.
 dotnet_diagnostic.CA1303.severity = none
+# There is one exception type, it is internal, and it always has a message.
+dotnet_diagnostic.CA1032.severity = none
 
 [tests/**.cs]
 # Test names read as sentences: What_happens_when.
@@ -31,3 +33,7 @@ dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA1515.severity = none
 # The generator needs a fixed seed, not secrecy.
 dotnet_diagnostic.CA5394.severity = none
+# Test data lives in memory for a moment, and test methods get their arguments from attributes.
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1859.severity = none
