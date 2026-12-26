@@ -100,6 +100,7 @@ Two lines in a GitHub workflow, after `actions/setup-dotnet`:
 - It sees the files and nothing else: no environment variables, no Key Vault, no user secrets, no code in `Program.cs`. The running application may get something different.
 - It does not say that a configuration is right. It does not know your classes or your intentions.
 - It compares each environment file with the base file, not environment files with each other.
+- Sections with names merge key by key too: `Destinations:d1` of the base file stays beside `Destinations:prod1` of the environment file. This is mostly meant, so it is not reported.
 - It does not change files.
 
 ## How it is tested
